@@ -24,6 +24,7 @@ skills/
     scripts/verificar_canvas.py  Diz se o Canvas está pronto para o plano
   radar-proxies/           Encontra substitutos baratos para dados caros e fecha o Dado Mínimo Viável
     referencias/catalogo.md  Proxies por tipo de dado ideal
+testes/                    Os 13 casos de teste do Consultor e do Revisor (ver testes/README.md)
 ```
 
 ## Validar uma saída da skill
