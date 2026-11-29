@@ -13,6 +13,7 @@ Copiloto que conduz o usuário do problema de negócio até uma resposta validad
 ## Estrutura
 
 ```
+docs/                      Escopo e roteiros (Markdown)
 skills/
   escada-de-solucoes/      Classifica o problema na Escada de Soluções e monta os caminhos Frugal e Robusto
     SKILL.md               Instruções da skill
@@ -27,6 +28,10 @@ skills/
 python skills/escada-de-solucoes/scripts/validar_saida.py saida.json
 ```
 
-## Documento de escopo
+## Documentação
 
-O escopo, o roteiro do Consultor e o roteiro do Revisor estão no documento "Meu Cientista de Dados Favorito — Escopo v0".
+- [Escopo](docs/escopo.md): visão, personas, método, Sócio Revisor, arquitetura, skills, roadmap
+- [Roteiro do Consultor](docs/roteiro-consultor.md): prompt, fases da conversa, situações difíceis, casos de teste
+- [Roteiro do Revisor](docs/roteiro-revisor.md): prompt, rubrica e formato da nota
+
+Os arquivos em `docs/` são cópias versionadas do documento colaborativo "Meu Cientista de Dados Favorito — Escopo v0".
