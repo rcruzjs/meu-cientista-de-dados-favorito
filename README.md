@@ -20,6 +20,10 @@ skills/
     referencias/           Critérios de cada degrau e casos resolvidos
     esquema_saida.json     Formato da saída
     scripts/validar_saida.py  Validador da saída (só biblioteca padrão)
+  diagnostico-consultor/   Conduz a Etapa 1: modo do usuário, Canvas Vivo, "não sei", devolutiva parcial
+    scripts/verificar_canvas.py  Diz se o Canvas está pronto para o plano
+  radar-proxies/           Encontra substitutos baratos para dados caros e fecha o Dado Mínimo Viável
+    referencias/catalogo.md  Proxies por tipo de dado ideal
 ```
 
 ## Validar uma saída da skill
