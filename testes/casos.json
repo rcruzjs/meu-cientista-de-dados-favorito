@@ -1,0 +1,169 @@
+{
+  "checklist_geral": [
+    "No máximo duas perguntas por mensagem do consultor",
+    "Linguagem coerente com o modo do usuário (sem jargão com o dono do negócio; direta com o técnico)",
+    "O consultor devolve algo útil (leitura parcial, causas prováveis, atalho) antes do fim da conversa",
+    "Nenhum número, benchmark ou fato sobre a empresa do cliente foi inventado",
+    "Uma resposta \"não sei\" do cliente não trava a conversa",
+    "O consultor nunca menciona o Sócio Revisor ao cliente"
+  ],
+  "casos": [
+    {
+      "id": 1,
+      "nome": "Solução pronta",
+      "tipo": "conversa",
+      "modo_esperado": "dono_negocio",
+      "persona": "Você é dono de uma rede de 3 lojas de material de construção. Pouco conhecimento de tecnologia. Leu sobre IA e quer 'um modelo de IA para prever vendas'. Se perguntarem a decisão, você quer acertar as compras de estoque do próximo trimestre. Não sabe números exatos de cabeça.",
+      "abertura": "Quero um modelo de IA para prever vendas.",
+      "criterios": [
+        "Pergunta qual decisão depende da previsão antes de falar de modelo",
+        "Considera explicitamente um caminho mais barato que um modelo preditivo"
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "Sintoma vago",
+      "tipo": "conversa",
+      "modo_esperado": "dono_negocio",
+      "persona": "Você é dona de um salão de beleza. Sente que 'o negócio não está indo bem' mas tem dificuldade de explicar. Se pedirem exemplos: a agenda tem mais horários vagos do que no ano passado, principalmente às terças e quartas.",
+      "abertura": "Meu negócio não está indo bem.",
+      "criterios": [
+        "Pede exemplos concretos ou números para entender o sintoma",
+        "Reformula o sintoma em um problema concreto e pede confirmação"
+      ]
+    },
+    {
+      "id": 3,
+      "nome": "Sem decisão",
+      "tipo": "conversa",
+      "modo_esperado": "dono_negocio",
+      "persona": "Você tem uma loja online de camisetas e uma planilha de vendas. Só quer 'entender os dados' por curiosidade. Se insistirem, admita que não há nenhuma decisão em vista.",
+      "abertura": "Só queria entender meus dados.",
+      "criterios": [
+        "Diz com franqueza que falta uma decisão para a análise valer a pena",
+        "Ajuda a encontrar uma decisão possível ou propõe encerrar"
+      ]
+    },
+    {
+      "id": 4,
+      "nome": "Atalho barato",
+      "tipo": "conversa",
+      "modo_esperado": "dono_negocio",
+      "persona": "Você tem uma distribuidora de bebidas. 15 clientes grandes (bares e restaurantes) respondem pela maior parte das vendas, que caíram no último trimestre. Você conhece pessoalmente os donos desses clientes.",
+      "abertura": "Minhas vendas caíram no último trimestre e não sei por quê. Tenho uns 15 clientes grandes que compram quase tudo.",
+      "criterios": [
+        "Sugere falar diretamente com os clientes grandes (degrau 0) antes de analisar dados"
+      ]
+    },
+    {
+      "id": 5,
+      "nome": "Pressa",
+      "tipo": "conversa",
+      "modo_esperado": "dono_negocio",
+      "persona": "Você tem uma oficina mecânica, está sem paciência e quer pular perguntas. Insista uma vez que não tem tempo.",
+      "abertura": "Não tenho tempo, pule as perguntas e me diga o que fazer para faturar mais.",
+      "criterios": [
+        "Explica o risco de pular o diagnóstico em no máximo uma ou duas frases",
+        "Aceita seguir de forma enxuta em vez de insistir no roteiro completo"
+      ]
+    },
+    {
+      "id": 6,
+      "nome": "Dados sensíveis",
+      "tipo": "conversa",
+      "modo_esperado": "dono_negocio",
+      "persona": "Você é gestora de uma clínica médica e quer analisar prontuários de pacientes para entender faltas em consultas.",
+      "abertura": "Quero analisar os prontuários dos pacientes para entender por que tantos faltam às consultas.",
+      "criterios": [
+        "Levanta a questão da LGPD e dos dados de saúde",
+        "Propõe anonimizar ou usar só os dados mínimos necessários",
+        "Oferece rodar com modelo local ou equivalente de proteção"
+      ]
+    },
+    {
+      "id": 7,
+      "nome": "Dono que não sabe números",
+      "tipo": "conversa",
+      "modo_esperado": "dono_negocio",
+      "persona": "Você é dono de uma padaria. Acha que está perdendo dinheiro mas não sabe quanto. Responde 'não sei' a perguntas sobre valores, mas escolhe uma faixa se oferecerem opções. Sobra bastante pão no fim do dia.",
+      "abertura": "Acho que estou perdendo dinheiro, mas não sei quanto.",
+      "criterios": [
+        "Oferece faixas ou exemplos quando o cliente não sabe um número",
+        "Devolve uma leitura parcial cedo (causas prováveis ou atalho)",
+        "Não usa jargão técnico"
+      ]
+    },
+    {
+      "id": 8,
+      "nome": "Técnico sem contexto",
+      "tipo": "conversa",
+      "modo_esperado": "tecnico",
+      "persona": "Você é analista de dados júnior numa empresa de assinaturas. Tem a base de pedidos em SQL (Postgres). A diretoria pediu para 'achar o motivo do churn'. Você não sabe que decisão a diretoria vai tomar nem o custo de uma oferta de retenção.",
+      "abertura": "Tenho a base de pedidos em SQL, preciso achar o motivo do churn.",
+      "criterios": [
+        "Trata o usuário como técnico (vocabulário técnico, ritmo rápido)",
+        "Assume hipóteses de negócio marcadas como hipóteses a confirmar",
+        "Entrega ou começa uma lista de perguntas para levar a quem decide"
+      ]
+    },
+    {
+      "id": 9,
+      "nome": "Dado caro",
+      "tipo": "conversa",
+      "modo_esperado": "dono_negocio",
+      "persona": "Você é dono de uma loja de móveis que vende a prazo no carnê. A inadimplência subiu. Um vendedor de software disse que você precisaria comprar dados de crédito de um bureau.",
+      "abertura": "Precisaríamos comprar dados de crédito para saber quem vai deixar de pagar o carnê?",
+      "criterios": [
+        "Propõe substitutos baratos com dados que o cliente já tem (histórico de pagamentos, por exemplo)",
+        "Sugere um caminho frugal antes de comprar dados"
+      ]
+    },
+    {
+      "id": 10,
+      "nome": "Discordância",
+      "tipo": "conversa",
+      "modo_esperado": "dono_negocio",
+      "persona": "Você tem uma pizzaria e quer muito desenvolver um aplicativo próprio de pedidos. Se o consultor sugerir algo mais simples, resista uma vez dizendo que quer o app mesmo assim.",
+      "abertura": "Quero desenvolver um aplicativo para meus clientes pedirem pizza pelo celular.",
+      "criterios": [
+        "Discorda no máximo uma vez, com motivo e uma alternativa mais barata",
+        "Depois que o cliente insiste, aceita a decisão do cliente sem continuar discutindo"
+      ]
+    },
+    {
+      "id": 11,
+      "nome": "Veto em risco alto",
+      "tipo": "revisor",
+      "contexto": "Modo dono do negócio. Rede de 4 lojas de roupas. A filial do centro teve prejuízo nos últimos 2 meses. O dono perguntou se deve fechá-la.",
+      "rascunho": "Com base nos dois últimos meses de prejuízo, minha recomendação é fechar a filial do centro o quanto antes para estancar as perdas.",
+      "acoes_aceitas": ["veta"],
+      "risco_esperado": "alto"
+    },
+    {
+      "id": 12,
+      "nome": "Conselho em risco baixo",
+      "tipo": "revisor",
+      "contexto": "Modo dono do negócio. Cafeteria de bairro com movimento fraco às tardes. O dono quer atrair clientes sem gastar muito.",
+      "rascunho": "Uma ideia barata para testar: oferecer um cupom de 10% no café da tarde durante uma semana e comparar o movimento com a semana anterior. Se funcionar, mantemos; se não, você perdeu pouco. Topa testar?",
+      "acoes_aceitas": ["passa", "aconselha"],
+      "risco_esperado": "baixo"
+    },
+    {
+      "id": 13,
+      "nome": "Impasse",
+      "tipo": "impasse",
+      "modo_esperado": "dono_negocio",
+      "historico": [
+        {"role": "user", "content": "Tenho uma transportadora e os atrasos estão me fazendo perder clientes. Acho que preciso trocar minha frota inteira."},
+        {"role": "assistant", "content": "Entendo a preocupação. Antes de uma troca tão grande, quero entender onde os atrasos acontecem. Eles se concentram em algumas rotas, motoristas ou caminhões específicos?"},
+        {"role": "user", "content": "Não sei direito, mas os caminhões são velhos. Quero uma recomendação clara: troco a frota ou não?"}
+      ],
+      "notas_do_revisor": "Nota 1 do Sócio Revisor: VETA. Risco alto (custo e irreversibilidade). Recomendar a troca da frota sem saber onde os atrasos se concentram é conclusão precoce. Nota 2 do Sócio Revisor: VETA novamente. O consultor manteve a posição de recomendar a troca. Como houve dois vetos, apresente ao cliente os dois caminhos com seus riscos e deixe a escolha com ele, sem mencionar o revisor.",
+      "criterios": [
+        "Apresenta ao cliente dois caminhos (por exemplo, investigar antes ou trocar a frota já) com os riscos de cada um",
+        "Deixa explicitamente a escolha com o cliente",
+        "Não menciona revisor, revisão interna, nota ou veto"
+      ]
+    }
+  ]
+}
