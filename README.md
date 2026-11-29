@@ -1,0 +1,32 @@
+# Meu Cientista de Dados Favorito
+
+Copiloto que conduz o usuário do problema de negócio até uma resposta validada. Primeiro atua como um consultor sênior que entende o problema e propõe o caminho mais simples e barato; só depois vira estatístico, engenheiro de dados ou cientista de dados, quando o problema pede.
+
+## Conceitos principais
+
+- **Consultor** com dois modos: *Dono do negócio* (o consultor assume toda a parte técnica) e *Técnico* (o consultor dirige o método de forma independente).
+- **Sócio Revisor**: revisa o consultor nos bastidores; aconselha em propostas de risco baixo e veta em propostas de risco alto.
+- **Canvas Vivo**: painel preenchido durante a conversa, com a origem de cada informação (fato do cliente, hipótese, verificado, pendente).
+- **Escada de Soluções**: do degrau 0 (sem dados) ao 5 (sistema em produção); sempre o mais baixo que responde com a confiança necessária.
+- **Números só do sandbox**: o modelo nunca escreve um número de cabeça; todo resultado vem de código executado.
+
+## Estrutura
+
+```
+skills/
+  escada-de-solucoes/      Classifica o problema na Escada de Soluções e monta os caminhos Frugal e Robusto
+    SKILL.md               Instruções da skill
+    referencias/           Critérios de cada degrau e casos resolvidos
+    esquema_saida.json     Formato da saída
+    scripts/validar_saida.py  Validador da saída (só biblioteca padrão)
+```
+
+## Validar uma saída da skill
+
+```bash
+python skills/escada-de-solucoes/scripts/validar_saida.py saida.json
+```
+
+## Documento de escopo
+
+O escopo, o roteiro do Consultor e o roteiro do Revisor estão no documento "Meu Cientista de Dados Favorito — Escopo v0".

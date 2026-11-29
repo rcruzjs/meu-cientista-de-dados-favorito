@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Saída da skill escada-de-solucoes",
+  "type": "object",
+  "required": ["status"],
+  "properties": {
+    "status": {
+      "enum": ["classificado", "provisorio", "precisa_decisao"],
+      "description": "precisa_decisao: a decisão não está definida e nada foi classificado"
+    },
+    "pergunta_faltante": {
+      "type": "string",
+      "description": "Obrigatória quando status = precisa_decisao"
+    },
+    "pendencias": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "O que falta no Canvas; obrigatória quando status = provisorio"
+    },
+    "confianca_necessaria": { "enum": ["baixa", "media", "alta"] },
+    "justificativa_confianca": { "type": "string" },
+    "degraus_avaliados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["degrau", "basta", "motivo"],
+        "properties": {
+          "degrau": { "type": "integer", "minimum": 0, "maximum": 5 },
+          "basta": { "type": "boolean" },
+          "motivo": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "atalho_criativo": {
+      "type": ["string", "null"],
+      "description": "Atalho encontrado no passo 4, ou null"
+    },
+    "caminho_frugal": {
+      "type": "object",
+      "required": ["degrau", "descricao", "passos", "esforco_indicativo"],
+      "properties": {
+        "degrau": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "descricao": { "type": "string" },
+        "passos": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "dados_necessarios": { "type": "array", "items": { "type": "string" } },
+        "esforco_indicativo": { "type": "string" }
+      }
+    },
+    "caminho_robusto": {
+      "type": "object",
+      "required": ["degrau", "recomendado", "motivo"],
+      "properties": {
+        "degrau": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "recomendado": { "type": "boolean" },
+        "motivo": { "type": "string" },
+        "descricao": { "type": "string" },
+        "passos": { "type": "array", "items": { "type": "string" } },
+        "esforco_indicativo": { "type": "string" }
+      }
+    },
+    "ganho_rapido": { "type": "string" },
+    "perguntas_para_quem_decide": { "type": "array", "items": { "type": "string" } }
+  }
+}
